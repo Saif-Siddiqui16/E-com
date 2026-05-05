@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #E07B2A;
+  --primary-dark: #c16a24;
+  --dark: #1A1A1A;
+  --dark-lighter: #2A2A2A;
+  --light: #F4F4F4;
+  --white: #FFFFFF;
+  --border: #E0E0E0;
+  --success: #27AE60;
+  --danger: #E74C3C;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-dark bg-white antialiased selection:bg-primary/20 selection:text-primary-dark;
+    overflow-x: hidden !important;
+    width: 100%;
+    position: relative;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-black tracking-tight;
+  }
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest transition-all duration-300 active:scale-95 cursor-pointer;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary text-white shadow-lg shadow-primary/30 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-1;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-primary text-primary hover:bg-primary hover:text-white hover:-translate-y-1;
+  }
+
+  .btn-dark {
+    @apply btn bg-dark text-white shadow-lg shadow-black/20 hover:bg-black hover:-translate-y-1;
+  }
+
+  /* Cards */
+  .card-premium {
+    @apply bg-white rounded-[32px] p-8 border border-light-border shadow-sm transition-all duration-500 hover:shadow-2xl hover:shadow-black/5 hover:-translate-y-2;
+  }
+
+  /* Layout */
+  .container-custom {
+    @apply max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Typography */
+  .section-tag {
+    @apply inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary border border-primary/20 rounded-full text-[9px] font-black uppercase tracking-[0.2em] mb-4 md:mb-6;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-5xl lg:text-6xl font-black text-dark mb-4 md:mb-6 leading-[1.1] tracking-tighter uppercase;
+  }
+
+  .section-desc {
+    @apply text-gray-500 text-sm md:text-lg max-w-2xl leading-relaxed uppercase font-bold tracking-widest opacity-60;
+  }
+
+  /* Inputs */
+  .input-premium {
+    @apply w-full bg-light border-2 border-transparent px-5 py-3.5 md:px-6 md:py-4 rounded-2xl focus:ring-4 focus:ring-primary/10 focus:border-primary focus:bg-white focus:outline-none font-bold text-dark placeholder:text-gray-400 transition-all text-sm;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.shimmer-wrapper {
+  @apply relative overflow-hidden;
+}
+
+.shimmer-wrapper::after {
+  content: "";
+  @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+  animation: shimmer 2s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-light;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full border-4 border-light hover:bg-primary;
+}
+
+/* Glassmorphism */
+.glass {
+  @apply bg-white/80 backdrop-blur-xl border border-white/20;
+}
+
+.glass-dark {
+  @apply bg-black/40 backdrop-blur-xl border border-white/10;
+}
+
+/* Mobile Sidebar & Drawer styles */
+.drawer-overlay {
+  @apply fixed inset-0 bg-black/60 z-[60] backdrop-blur-sm;
+}
+
+.drawer-content {
+  @apply fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] shadow-2xl;
+}
+
+/* Animation delays */
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
